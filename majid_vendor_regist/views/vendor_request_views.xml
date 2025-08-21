@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data noupdate="0">
+        <!-- Action to open vendor -->
+        <record id="action_open_vendor" model="ir.actions.act_window">
+            <field name="name">Vendor</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">current</field>
+            <field name="domain">[('is_company', '=', True), ('supplier_rank', '>', 0)]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        
+        <!-- Tree View -->
+        <record id="vendor_request_tree_view" model="ir.ui.view">
+            <field name="name">vendor.request.list</field>
+            <field name="model">vendor.request</field>
+            <field name="arch" type="xml">
+                <list string="Vendor Requests">
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="vendor_type"/>
+                    <field name="state" decoration-success="state=='approved'" 
+                        decoration-danger="state=='rejected'" decoration-info="state=='draft'"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Form View -->
+        <record id="vendor_request_form_view" model="ir.ui.view">
+            <field name="name">vendor.request.form</field>
+            <field name="model">vendor.request</field>
+            <field name="arch" type="xml">
+                <form string="Vendor Request">
+                    <header>
+                        <button name="action_approve" type="object" string="Create Vendor"
+                                class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_reject" type="object" string="Reject"
+                                invisible="state != 'draft'"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,approved,rejected"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_open_vendor)d" type="action"
+                                    class="oe_stat_button" icon="fa-user"
+                                    invisible="not vendor_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Vendor</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Vendor Name"/>
+                            </h1>
+                        </div>
+                        <field name="profile_photo" widget="image" class="oe_avatar"/>
+                        <field name="profile_photo_name" invisible="1"/>
+                        
+                        <group>
+                            <group>
+                                <field name="vendor_type" widget="radio"/>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="mobile"/>
+                            </group>
+                            <group>
+                                <field name="address"/>
+                                <field name="zip_code"/>
+                                <field name="npwp"/>
+                                <field name="website_link"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Contacts &amp; Addresses">
+                                <field name="contact_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="email"/>
+                                        <field name="phone"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Internal Notes" invisible="state == 'draft'">
+                                <group>
+                                    <field name="vendor_id" invisible="not vendor_id"/>
+                                    <field name="reject_reason" invisible="state != 'rejected'"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Search View -->
+        <record id="vendor_request_search_view" model="ir.ui.view">
+            <field name="name">vendor.request.search</field>
+            <field name="model">vendor.request</field>
+            <field name="arch" type="xml">
+                <search string="Vendor Requests">
+                    <field name="name"/>
+                    <field name="email"/>
+                    <separator/>
+                    <filter name="to_approve" string="To Approve" domain="[('state', '=', 'draft')]"/>
+                    <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                    <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_by_state" string="Status" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="group_by_vendor_type" string="Vendor Type" domain="[]" context="{'group_by':'vendor_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Reject Wizard Form -->
+        <record id="vendor_request_reject_wizard_form" model="ir.ui.view">
+            <field name="name">vendor.request.reject.wizard.form</field>
+            <field name="model">vendor.request.reject.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Vendor Registration Reason Window">
+                    <group>
+                        <field name="request_id" invisible="1"/>
+                        <label for="reject_reason" string="Reject Reason"/>
+                        <field name="reject_reason" nolabel="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_reject" type="object" string="Confirm" class="oe_highlight"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+    
+
+</odoo>

@@ -1,0 +1,34 @@
+.vendor-request-form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.contact-section {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #f8f9fa;
+}
+
+.contact-section h6 {
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.btn-add-contact {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+
+.btn-add-contact:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.npwp-field {
+    letter-spacing: 1px;
+    font-family: monospace;
+}

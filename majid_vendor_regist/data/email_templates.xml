@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Email Template for Vendor Approval -->
+    <record id="email_template_vendor_approved" model="mail.template">
+        <field name="name">Vendor Creation Accepted</field>
+        <field name="model_id" ref="model_vendor_request"/>
+        <field name="subject">Vendor Creation Accepted</field>
+        <field name="email_from">admin@yourcompany.example.com</field>
+        <field name="email_to">${object.email}</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <div style="margin: 0px; padding: 0px; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+        <p>Hello ${object.name},</p>
+        
+        <p>Your vendor registration request is accepted and your details will be added to the vendor master.</p>
+        
+        <p>Thank you,<br/>
+        Browseinfo</p>
+    </div>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+    
+    <!-- Email Template for Vendor Rejection -->
+    <record id="email_template_vendor_rejected" model="mail.template">
+        <field name="name">Reject the Vendor Request</field>
+        <field name="model_id" ref="model_vendor_request"/>
+        <field name="subject">Reject the Vendor Request</field>
+        <field name="email_from">admin@yourcompany.example.com</field>
+        <field name="email_to">${object.email}</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <div style="margin: 0px; padding: 0px; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+        <p>Hello ${object.name},</p>
+        
+        <p>Your vendor registration request is rejected and the reason is ${object.reject_reason}</p>
+        
+        <p>Thank you,<br/>
+        Browseinfo</p>
+    </div>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

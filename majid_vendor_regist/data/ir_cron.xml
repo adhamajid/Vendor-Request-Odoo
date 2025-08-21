@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Optional: Cron job to clean up old rejected requests -->
+    <record id="cron_cleanup_rejected_requests" model="ir.cron">
+        <field name="name">Clean Up Old Rejected Vendor Requests</field>
+        <field name="model_id" ref="model_vendor_request"/>
+        <field name="state">code</field>
+        <field name="code">
+# Delete rejected vendor requests older than 6 months
+from datetime import datetime, timedelta
+cutoff_date = datetime.now() - timedelta(days=180)
+old_requests = env['vendor.request'].search([
+    ('state', '=', 'rejected'),
+    ('create_date', '&lt;', cutoff_date.strftime('%Y-%m-%d'))
+])
+old_requests.unlink()
+        </field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+    </record>
+</odoo>
